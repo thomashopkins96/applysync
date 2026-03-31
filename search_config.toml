@@ -1,0 +1,65 @@
+[general]
+# Job related but not status-specific, used for Gmail search query
+subject_terms = [
+  "position",
+  "recruiter",
+  "hiring",
+  "job opportunity",
+  "assessment",
+  "take-home",
+]
+
+[applied]
+subject_terms = [
+  "application",
+  "your application",
+  "thank you for applying",
+  "we received your",
+  "application received",
+  "application submitted",
+]
+
+[screening]
+subject_terms = [
+  "phone screen",
+  "screening",
+  "initial call",
+  "recruiter call",
+  "chat with",
+]
+
+[interview]
+subject_terms = [
+  "interview",
+  "technical interview",
+  "next steps",
+  "next round",
+  "on-site",
+  "virtual interview",
+]
+
+[offer]
+subject_terms = [
+  "offer",
+  "offer letter",
+  "pleased to offer",
+  "congratulations",
+  "we'd like to extend",
+]
+
+[rejected]
+subject_terms = [
+  "unfortunately",
+  "not moving forward",
+  "not selected",
+  "other candidates",
+  "we have decided",
+  "won't be moving forward",
+]
+
+[withdrawn]
+subject_terms = [
+  "withdrawing",
+  "no longer interested",
+  "remove my application",
+]

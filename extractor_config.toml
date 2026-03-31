@@ -1,0 +1,125 @@
+# Extraction Patterns
+[patterns]
+email = '\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b'
+name_before_email = '([A-Z][a-z]+ (?:[A-Z][a-z]+ )?[A-Z][a-z]+)\s*[<(]'
+signature_name      = '(?i)(?:best|regards|sincerely|thanks|cheers|warm regards),?\s*\n+\s*([A-Z][a-z]+ [A-Z][a-z]+)'
+job_title           = '(?i)(?:position|role|application for|applying for|applied for|regarding your application for)[\s:]+(?:the\s+)?([A-Za-z][A-Za-z0-9\s/,&()\-]{3,60})'
+company_from_subject= '(?i)(?:your application (?:to|at|with)|application to|opportunity at|offer from)\s+([A-Z][a-zA-Z0-9\s&,.\-]{2,40})'
+company_from_body   = '(?i)(?:team at|working at|joining|here at)\s+([A-Z][a-zA-Z0-9\s&,.\-]{2,30})'
+date_iso            = '\b(\d{4})-(\d{2})-(\d{2})\b'
+date_us_long        = '(?i)(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2}),?\s+(\d{4})'
+
+# Company Extraction
+[company]
+strip_display_suffixes = [
+  " recruiting",
+  " hr",
+  " talent",
+  " team",
+  " careers",
+  " hiring",
+  " people operations",
+  " people team",
+  " staffing",
+]
+
+strip_email_suffixes = [
+  "noreply@",
+  "no-reply@",
+  "careers@",
+  "talent@",
+  "jobs@",
+  "hiring@",
+  "notifications@",
+  "donotreply@",
+  "do-not-reply@",
+]
+
+# Job Platforms
+[platforms]
+"linkedin.com"        = "LinkedIn"
+"indeed.com"          = "Indeed"
+"glassdoor.com"       = "Glassdoor"
+"level.co"            = "Lever"
+"greenhouse.io"       = "Greenhouse"
+"workday.com"         = "Workday"
+"myworkdaysjobs.com"  = "Workday"
+"icims.com"           = "iCIMS"
+"smartrecruiters.com" = "SmartRecruiters"
+"ashbyhq.com"         = "Ashby"
+"rippling.com"        = "Rippling"
+
+# Follow-Up Phrases
+[follow-up]
+trigger_words = [
+  "please",
+  "kindly",
+  "action required",
+  "don't forget",
+  "reminder",
+  "you will need to",
+]
+
+# Columns for Final Output
+[[sheet.columns]]
+header  = "Job Title"
+field   = "job_title"
+enabled = true
+
+[[sheet.columns]]
+header  = "Company"
+field   = "company"
+enabled = true
+
+[[sheet.columns]]
+header  = "Position/Role"
+field   = "position_role"
+enabled = true
+
+[[sheet.columns]]
+header  = "Where Applied"
+field   = "where_applied"
+enabled = true
+
+[[sheet.columns]]
+header  = "Date Applied"
+field   = "date_applied"
+enabled = true
+
+[[sheet.columns]]
+header  = "Status"
+field   = "status"
+enabled = true
+
+[[sheet.columns]]
+header  = "Classification Context"
+field   = "status_context"
+enabled = true
+
+[[sheet.column]]
+header  = "Last Contact Date"
+field   = "last_contact_date"
+enabled = true
+
+[[sheet.columns]]
+header  = "Last Correspondence"
+field   = "last_correspondence_summary"
+enabled = true
+
+[[sheet.columns]]
+header  = "Point of Contact"
+field   = "point_of_contact"
+enabled = true
+
+[[sheet.columns]]
+header  = "Follow-up Tasks"
+field   = "follow_up_tasks"
+enabled = true
+
+[[sheet.columns]]
+header  = "Gmail Thread ID"
+field   = "thread_id"
+enabled = true
+
+# OUTPUT COLUMNS END
+
